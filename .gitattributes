@@ -1,0 +1,9 @@
+* text=auto
+
+# Binary files: never convert line endings
+*.pt binary
+*.stl binary
+*.mp4 binary
+*.pdf binary
+*.gif binary
+*.png binary

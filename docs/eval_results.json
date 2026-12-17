@@ -1,0 +1,190 @@
+{
+  "protocol": "The policy drives alone (teacher: privileged observations; students: depth image and proprioception only), no action noise, domain randomization on, one 30 s episode per env. Numbers are percentages unless named otherwise. Simulation only.",
+  "scenes": {
+    "wide": "--wide-prob 1: block anywhere around the robot, 11-50 cm away; box anywhere, 25-90 cm from the centre",
+    "old": "--wide-prob 0: block 15-35 cm ahead within +-23 deg; box 24-50 cm beyond the pick-up point"
+  },
+  "commands": {
+    "student": "uv run python scripts/beak_eval.py --student <checkpoint> --wide-prob <0|1> --num-envs 2048 --seed <seed>",
+    "teacher": "uv run python scripts/beak_eval.py --task wide_turn --teacher <checkpoint> --wide-prob <0|1> --num-envs 2048 --seed <seed>",
+    "knock_test": "uv run python scripts/beak_knock_eval.py <checkpoint> 1 512 0.5"
+  },
+  "deliverables": {
+    "teacher": {
+      "checkpoint": "pretrained_checkpoints/beak_place/2026-12-16_09-56-58_wide_turn1/model_2998.pt",
+      "standard_eval": [
+        {
+          "scene": "wide",
+          "episodes": 2048,
+          "seed": 1,
+          "reached": 94.7,
+          "grasped": 94.3,
+          "success": 90.7,
+          "fell": 7.2,
+          "seconds_to_success_median": 5.06,
+          "drops_per_episode": 0.15,
+          "success_without_a_drop": 81.1,
+          "success_15-22cm": 91.8,
+          "success_22-28cm": 95.2,
+          "success_28-35cm": 89.5
+        },
+        {
+          "scene": "old",
+          "episodes": 2048,
+          "seed": 1,
+          "reached": 100.0,
+          "grasped": 100.0,
+          "success": 99.4,
+          "fell": 0.0,
+          "seconds_to_success_median": 2.7,
+          "drops_per_episode": 0.04,
+          "success_without_a_drop": 97.2,
+          "success_15-22cm": 99.1,
+          "success_22-28cm": 99.2,
+          "success_28-35cm": 99.7
+        }
+      ],
+      "knock_test_wide": {
+        "episodes": 512,
+        "knock": 0.5,
+        "relook_steps": 0,
+        "told_to_look_again": 0,
+        "knocked_blocks": 1153,
+        "success": 88.7,
+        "fell": 8.2,
+        "with_a_drop": 43.2,
+        "drops_per_episode": 0.723,
+        "success_after_a_drop": 90.0,
+        "episodes_with_a_drop": 221,
+        "success_without_a_drop": 87.6,
+        "fell_after_a_drop": 3.2,
+        "unfinished": 16,
+        "unfinished_in": {
+          "approach": 1,
+          "pick": 13,
+          "done": 2
+        }
+      }
+    },
+    "student_distilled": {
+      "checkpoint": "pretrained_checkpoints/beak_student/2026-12-16_19-04-02_wide_s2c/student_final.pt",
+      "standard_eval": [
+        {
+          "scene": "wide",
+          "episodes": 2048,
+          "seed": 1,
+          "reached": 98.1,
+          "grasped": 96.8,
+          "success": 83.7,
+          "fell": 2.0,
+          "seconds_to_success_median": 5.28,
+          "drops_per_episode": 0.19,
+          "success_without_a_drop": 78.9,
+          "success_15-22cm": 85.9,
+          "success_22-28cm": 82.7,
+          "success_28-35cm": 89.0
+        },
+        {
+          "scene": "old",
+          "episodes": 2048,
+          "seed": 1,
+          "reached": 98.9,
+          "grasped": 97.4,
+          "success": 89.9,
+          "fell": 0.4,
+          "seconds_to_success_median": 2.78,
+          "drops_per_episode": 0.1,
+          "success_without_a_drop": 87.5,
+          "success_15-22cm": 88.9,
+          "success_22-28cm": 90.3,
+          "success_28-35cm": 90.5
+        }
+      ]
+    },
+    "student_rl": {
+      "checkpoint": "pretrained_checkpoints/beak_student/2026-12-17_04-17-57_wide_rl4/student_400.pt",
+      "standard_eval": [
+        {
+          "scene": "wide",
+          "episodes": 2048,
+          "seed": 1,
+          "reached": 99.4,
+          "grasped": 99.2,
+          "success": 95.6,
+          "fell": 0.2,
+          "seconds_to_success_median": 4.86,
+          "drops_per_episode": 0.07,
+          "success_without_a_drop": 92.6,
+          "success_15-22cm": 96.2,
+          "success_22-28cm": 94.5,
+          "success_28-35cm": 97.0
+        },
+        {
+          "scene": "wide",
+          "episodes": 2048,
+          "seed": 2,
+          "reached": 99.4,
+          "grasped": 99.1,
+          "success": 95.3,
+          "fell": 0.7,
+          "seconds_to_success_median": 4.74,
+          "drops_per_episode": 0.07,
+          "success_without_a_drop": 92.1,
+          "success_15-22cm": 95.7,
+          "success_22-28cm": 95.2,
+          "success_28-35cm": 94.2
+        },
+        {
+          "scene": "old",
+          "episodes": 2048,
+          "seed": 1,
+          "reached": 100.0,
+          "grasped": 99.9,
+          "success": 97.9,
+          "fell": 0.1,
+          "seconds_to_success_median": 2.64,
+          "drops_per_episode": 0.02,
+          "success_without_a_drop": 97.5,
+          "success_15-22cm": 97.4,
+          "success_22-28cm": 97.6,
+          "success_28-35cm": 98.5
+        },
+        {
+          "scene": "old",
+          "episodes": 2048,
+          "seed": 2,
+          "reached": 99.9,
+          "grasped": 99.8,
+          "success": 97.9,
+          "fell": 0.0,
+          "seconds_to_success_median": 2.66,
+          "drops_per_episode": 0.02,
+          "success_without_a_drop": 97.4,
+          "success_15-22cm": 98.1,
+          "success_22-28cm": 97.9,
+          "success_28-35cm": 97.7
+        }
+      ],
+      "knock_test_wide": {
+        "episodes": 512,
+        "knock": 0.5,
+        "knocked_blocks": 952,
+        "success": 88.3,
+        "fell": 1.6,
+        "with_a_drop": 40.6,
+        "drops_per_episode": 0.572,
+        "success_after_a_drop": 73.1,
+        "episodes_with_a_drop": 208,
+        "success_without_a_drop": 98.7,
+        "fell_after_a_drop": 2.4,
+        "unfinished": 52,
+        "unfinished_in": {
+          "approach": 20,
+          "pick": 29,
+          "carry": 1,
+          "done": 2
+        }
+      }
+    }
+  }
+}

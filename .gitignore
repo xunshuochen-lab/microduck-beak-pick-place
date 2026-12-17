@@ -1,0 +1,22 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Training output. The three delivered checkpoints live in pretrained_checkpoints/.
+logs/
+wandb/
+*.onnx
+MUJOCO_LOG.TXT
+# Videos written to the repo root by scripts/beak_video.py
+/*.mp4
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
